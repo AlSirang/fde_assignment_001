@@ -2,6 +2,14 @@ import "server-only";
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 
 export type Deck = { id: string; name: string; created_at: string };
+export type Card = {
+  id: string;
+  deck_id: string;
+  front: string;
+  back: string;
+  box: number;
+  created_at: string;
+};
 
 let client: SupabaseClient | undefined;
 

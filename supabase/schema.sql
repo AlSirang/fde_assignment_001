@@ -11,3 +11,21 @@ alter table public.decks enable row level security;
 -- The secret key connects as service_role. New Supabase projects don't grant
 -- table privileges to API roles automatically, so grant only what the app uses.
 grant select, insert on public.decks to service_role;
+
+-- Cards: front (question) and back (answer), each in a Leitner box 1–5.
+create table if not exists public.cards (
+  id uuid primary key default gen_random_uuid(),
+  deck_id uuid not null references public.decks (id) on delete cascade,
+  front text not null,
+  back text not null,
+  box int not null default 1 check (box between 1 and 5),
+  created_at timestamptz not null default now()
+);
+
+-- Speeds up "cards in this deck, oldest first".
+create index if not exists cards_deck_id_created_at_idx
+  on public.cards (deck_id, created_at);
+
+alter table public.cards enable row level security;
+
+grant select, insert on public.cards to service_role;
