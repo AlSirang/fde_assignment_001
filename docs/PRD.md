@@ -34,34 +34,33 @@ StudySprint is a small web app with no login. I create decks, add cards to a dec
 15. As a learner, I want to see which field is invalid and why, so that I can fix it quickly.
 16. As a learner, I want new cards to start in box 1, so that they're studied before cards I already know.
 17. As a learner, I want the new card to appear in the list right after I add it, so that I know it worked.
-18. As a learner, I want to delete a card, so that I can remove mistakes or cards I no longer need.
-19. As a learner, I want to see a friendly message when a deck has no cards, so that I know to add some.
-20. As a learner, I want a way back to the deck list from a deck page, so that I can switch decks.
-21. As a learner, I want a sensible "not found" page if I open a deck that doesn't exist, so that I'm not shown a crash.
+18. As a learner, I want to see a friendly message when a deck has no cards, so that I know to add some.
+19. As a learner, I want a way back to the deck list from a deck page, so that I can switch decks.
+20. As a learner, I want a sensible "not found" page if I open a deck that doesn't exist, so that I'm not shown a crash.
 
 ### Study
 
-22. As a learner, I want a Study button on the deck page, so that I can start a session.
-23. As a learner, I want the Study button disabled when the deck has no cards, so that I can't start an empty session.
-24. As a learner, I want a session to include every card in the deck exactly once, so that I review the whole deck.
-25. As a learner, I want cards in lower boxes shown first, so that I focus on what I know least.
-26. As a learner, I want cards within the same box shown oldest first, so that the order is predictable.
-27. As a learner, I want the session order fixed when the session starts, so that a card I just missed doesn't jump back in front of me.
-28. As a learner, I want to see only the front of a card first, so that I can try to recall the answer.
-29. As a learner, I want a "Show answer" button that reveals the back, so that I can check myself.
-30. As a learner, I want "Got it" and "Missed it" buttons after the answer is revealed, so that I can grade myself honestly.
-31. As a learner, I want "Got it" to move the card up one box, up to a maximum of 5, so that cards I know are shown later.
-32. As a learner, I want "Missed it" to send the card back to box 1, so that I review it again soon.
-33. As a learner, I want each answer saved immediately, so that my progress isn't lost if I close the tab mid-session.
-34. As a learner, I want to see my progress through the session (e.g. "Card 3 of 10"), so that I know how much is left.
-35. As a learner, I want a summary at the end showing how many I got right and wrong, so that I get quick feedback on the session.
-36. As a learner, I want "Study again" and "Back to deck" links on the summary, so that I can continue easily.
+21. As a learner, I want a Study button on the deck page, so that I can start a session.
+22. As a learner, I want the Study button disabled when the deck has no cards, so that I can't start an empty session.
+23. As a learner, I want a session to include every card in the deck exactly once, so that I review the whole deck.
+24. As a learner, I want cards in lower boxes shown first, so that I focus on what I know least.
+25. As a learner, I want cards within the same box shown oldest first, so that the order is predictable.
+26. As a learner, I want the session order fixed when the session starts, so that a card I just missed doesn't jump back in front of me.
+27. As a learner, I want to see only the front of a card first, so that I can try to recall the answer.
+28. As a learner, I want a "Show answer" button that reveals the back, so that I can check myself.
+29. As a learner, I want "Got it" and "Missed it" buttons after the answer is revealed, so that I can grade myself honestly.
+30. As a learner, I want "Got it" to move the card up one box, up to a maximum of 5, so that cards I know are shown later.
+31. As a learner, I want "Missed it" to send the card back to box 1, so that I review it again soon.
+32. As a learner, I want each answer saved immediately, so that my progress isn't lost if I close the tab mid-session.
+33. As a learner, I want to see my progress through the session (e.g. "Card 3 of 10"), so that I know how much is left.
+34. As a learner, I want a summary at the end showing how many I got right and wrong, so that I get quick feedback on the session.
+35. As a learner, I want "Study again" and "Back to deck" links on the summary, so that I can continue easily.
 
 ### Operations
 
-37. As the developer, I want the Supabase secret key used only on the server, so that it never leaks to the browser.
-38. As the developer, I want all input validated on the server, so that bad data can't be written by bypassing the UI.
-39. As the developer, I want the app to deploy to Vercel with only Supabase environment variables, so that there are no paid services or extra keys.
+36. As the developer, I want the Supabase secret key used only on the server, so that it never leaks to the browser.
+37. As the developer, I want all input validated on the server, so that bad data can't be written by bypassing the UI.
+38. As the developer, I want the app to deploy to Vercel with only Supabase environment variables, so that there are no paid services or extra keys.
 
 ## Implementation Decisions
 
@@ -75,10 +74,10 @@ StudySprint is a small web app with no login. I create decks, add cards to a dec
   - `validateCard({ front, back })` → trims both; each required; each max 200 characters.
   - Both return a result: `{ ok: true, value }` with the trimmed values, or `{ ok: false, errors }` with a message per invalid field.
 - **Database access** — a small server-only module that creates the Supabase client with the secret key. It must never be imported from client components.
-- **Server Actions** — thin wrappers: `createDeck`, `createCard`, `deleteCard`, `answerCard`. Each validates input with the validation module (or `nextBox` for answers), writes to Supabase, and revalidates the affected page. They return validation errors to the form rather than throwing.
+- **Server Actions** — thin wrappers: `createDeck`, `createCard`, `answerCard`. Each validates input with the validation module (or `nextBox` for answers), writes to Supabase, and revalidates the affected page. They return validation errors to the form rather than throwing.
 - **Pages** (App Router):
   - Home (`/`): deck list plus "New deck" form.
-  - Deck (`/decks/[id]`): card list (front, back, box), "Add card" form, delete button per card, Study button, link back home. Unknown id → not-found.
+  - Deck (`/decks/[id]`): card list (front, back, box), "Add card" form, Study button, link back home. Unknown id → not-found.
   - Study (`/decks/[id]/study`): a Server Component loads the deck's cards and orders them with `buildStudyQueue`; a small client component runs the session (front → Show answer → Got it / Missed it → next card → summary) and calls `answerCard` after each grade.
 
 ### Schema
@@ -86,7 +85,6 @@ StudySprint is a small web app with no login. I create decks, add cards to a dec
 - `decks`: `id` (uuid, primary key), `name` (text, not null), `created_at` (timestamptz, default now).
 - `cards`: `id` (uuid, primary key), `deck_id` (uuid, not null, references `decks` with on-delete-cascade), `front` (text, not null), `back` (text, not null), `box` (int, not null, default 1, check 1–5), `created_at` (timestamptz, default now).
 - No review history or session tables. Progress is only the `box` column.
-- The cascade is in place so the stretch-goal deck delete needs no schema change.
 
 ### Architecture & security
 
@@ -109,7 +107,7 @@ StudySprint is a small web app with no login. I create decks, add cards to a dec
 ## Out of Scope
 
 - Login, accounts or sharing between users.
-- Editing decks or cards, and deleting decks (deck delete is a stretch goal; card delete is in scope).
+- Editing or deleting decks or cards.
 - Images, rich text, import or export.
 - Statistics pages, charts, streaks or reminders (the end-of-session right/wrong summary is not a stats page).
 - Time-based Leitner scheduling or due dates. The box only decides the order.
@@ -118,6 +116,6 @@ StudySprint is a small web app with no login. I create decks, add cards to a dec
 
 ## Further Notes
 
-- This is a 2-hour assignment, so the MVP is deliberately tiny. If there's time left, the first additions are: (1) deck delete (cascades to cards), then (2) card editing.
+- This is a 2-hour assignment, so the MVP is deliberately tiny. If there's time left, the first addition would be card editing.
 - Project rules from CLAUDE.md apply: one ticket at a time, plan before coding, ask before adding an npm package, keep files under ~200 lines.
 - New npm dependencies needed (to be approved at ticket time): the Supabase JS client, and Vitest if it isn't already set up.
