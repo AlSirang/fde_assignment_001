@@ -35,8 +35,9 @@ Supabase directly.
 
 ## Database setup
 
-Run the SQL in `supabase/schema.sql` in the Supabase SQL editor.
-(The tables are added in later tickets; this file does not exist yet.)
+Paste the contents of `supabase/schema.sql` into the Supabase SQL editor and
+run it. It is safe to re-run. Row Level Security is enabled with no policies,
+so only the server (using the secret key) can read or write data.
 
 ## Commands
 

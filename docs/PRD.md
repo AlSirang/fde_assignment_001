@@ -90,6 +90,7 @@ StudySprint is a small web app with no login. I create decks, add cards to a dec
 
 - All reads happen in Server Components and all writes in Server Actions, using `SUPABASE_SECRET_KEY`. The browser never talks to Supabase directly and there is no anon/publishable key in the app.
 - Row Level Security is enabled on both tables with no policies, so only the secret key can access data.
+- Each table explicitly grants `service_role` (the role the secret key uses) only the privileges the app needs, because new Supabase projects don't grant table privileges to API roles automatically. Example: `decks` gets `select, insert`.
 - Secrets come only from `process.env`.
 - No login: one shared workspace for everyone who has the URL. This is documented in the README.
 - Session state (current position, right/wrong counts) lives only in client memory. Only box changes are saved.
