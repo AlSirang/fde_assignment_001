@@ -3,6 +3,7 @@
 import { revalidatePath } from "next/cache";
 import { db } from "@/lib/db";
 import { isUuid } from "@/lib/ids";
+import { nextBox } from "@/lib/leitner";
 import { validateCard, validateDeckName } from "@/lib/validation";
 
 function textField(formData: FormData, key: string): string {
@@ -76,4 +77,40 @@ export async function createCard(
 
   revalidatePath(`/decks/${deckId}`);
   return { errors: {}, values: { front: "", back: "" }, attempt };
+}
+
+const SAVE_FAILED = "Could not save your answer. Please try again.";
+
+// The browser sends only which card and whether it was right; the server reads
+// the current box and computes the new one, so a client can't set any box it likes.
+export async function answerCard(
+  cardId: string,
+  correct: boolean,
+): Promise<{ error: string | null }> {
+  if (!isUuid(cardId) || typeof correct !== "boolean") {
+    return { error: SAVE_FAILED };
+  }
+
+  const { data: card, error: readError } = await db()
+    .from("cards")
+    .select("box, deck_id")
+    .eq("id", cardId)
+    .maybeSingle<{ box: number; deck_id: string }>();
+  if (readError || !card) {
+    console.error("answerCard read failed:", readError?.message ?? "card not found");
+    return { error: readError ? SAVE_FAILED : "This card no longer exists." };
+  }
+
+  const { error } = await db()
+    .from("cards")
+    .update({ box: nextBox(card.box, correct) })
+    .eq("id", cardId);
+  if (error) {
+    console.error("answerCard update failed:", error.message);
+    return { error: SAVE_FAILED };
+  }
+
+  revalidatePath(`/decks/${card.deck_id}`);
+  revalidatePath(`/decks/${card.deck_id}/study`);
+  return { error: null };
 }
