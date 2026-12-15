@@ -16,11 +16,11 @@ export function Breadcrumbs({ trail }: { trail: Crumb[] }) {
               </span>
             )}
             {crumb.href ? (
-              <Link href={crumb.href} className={`break-words ${textLink}`}>
+              <Link href={crumb.href} title={crumb.label} dir="auto" className={`block max-w-[16rem] truncate ${textLink}`}>
                 {crumb.label}
               </Link>
             ) : (
-              <span aria-current="page" className="break-words text-muted">
+              <span aria-current="page" title={crumb.label} dir="auto" className="block max-w-[16rem] truncate text-muted">
                 {crumb.label}
               </span>
             )}

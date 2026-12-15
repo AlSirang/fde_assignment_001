@@ -1,5 +1,6 @@
 import "server-only";
 import { db, type Card, type Deck } from "@/lib/db";
+import { censorBlockedWords } from "@/lib/content-filter";
 import { isUuid } from "@/lib/ids";
 
 export type DeckWithCards =
@@ -28,7 +29,16 @@ export async function loadDeckWithCards(id: string): Promise<DeckWithCards> {
     .returns<Card[]>();
   if (error) return failed("cards", error.message);
 
-  return { status: "ok", deck, cards: cards ?? [] };
+  // Text saved before the word filter existed is masked on the way out.
+  return {
+    status: "ok",
+    deck: { ...deck, name: censorBlockedWords(deck.name) },
+    cards: (cards ?? []).map((card) => ({
+      ...card,
+      front: censorBlockedWords(card.front),
+      back: censorBlockedWords(card.back),
+    })),
+  };
 }
 
 function failed(what: string, message: string): DeckWithCards {

@@ -14,8 +14,11 @@
 }
 
 @theme inline {
-  --font-sans: var(--font-atkinson);
-  --font-read: var(--font-literata);
+  /* Letters a web font lacks (Greek, Cyrillic, Arabic, Japanese) come from the
+     system font. Arabic is named because macOS otherwise picks an Urdu
+     calligraphic style (Noto Nastaliq) for it; Segoe UI covers Windows. */
+  --font-sans: var(--font-atkinson), system-ui, "Geeza Pro", "Segoe UI", Arial, sans-serif;
+  --font-read: var(--font-literata), ui-serif, Georgia, serif;
 }
 
 :root {
@@ -35,6 +38,7 @@ body {
 
 .flip-inner {
   display: grid;
+  grid-template-columns: minmax(0, 1fr); /* a 200-letter word can't widen the card */
   transform-style: preserve-3d;
   transition: transform 400ms cubic-bezier(0.3, 0.7, 0.3, 1);
 }

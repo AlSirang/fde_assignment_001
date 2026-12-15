@@ -11,6 +11,8 @@ function textField(formData: FormData, key: string): string {
   return typeof raw === "string" ? raw : "";
 }
 
+const CHECK_VIOLATION = "23514";
+
 // `name` is what the input should show next; `attempt` changes on every submit
 // so the form can remount its input with that value.
 export type CreateDeckState = { error: string | null; name: string; attempt: number };
@@ -28,6 +30,11 @@ export async function createDeck(
   }
 
   const { error } = await db().from("decks").insert({ name: result.value });
+  if (error?.code === CHECK_VIOLATION) {
+    // The database's own limit (decks_name_check) is stricter than validateDeckName.
+    console.error("createDeck rejected by decks_name_check:", error.message);
+    return { error: "This deck name is too long. Try a shorter name.", name, attempt };
+  }
   if (error) {
     console.error("createDeck failed:", error.message);
     return { error: "Could not create deck. Please try again.", name, attempt };

@@ -100,3 +100,40 @@ describe("validateCard", () => {
     });
   });
 });
+
+describe("blocked words", () => {
+  it("rejects a deck name with an offensive word, without repeating it", () => {
+    expect(validateDeckName("shit deck")).toEqual({
+      ok: false,
+      errors: { name: "This name includes a word that isn't allowed. Please choose another." },
+    });
+  });
+
+  it("still accepts an innocent deck name that contains a blocked word", () => {
+    expect(validateDeckName("Scunthorpe history")).toEqual({ ok: true, value: "Scunthorpe history" });
+  });
+
+  it("rejects an offensive word on the front of a card", () => {
+    expect(validateCard({ front: "fuck", back: "fine" })).toEqual({
+      ok: false,
+      errors: { front: "The front includes a word that isn't allowed. Please reword it." },
+    });
+  });
+
+  it("rejects an offensive word on the back of a card", () => {
+    expect(validateCard({ front: "fine", back: "you b1tch" })).toEqual({
+      ok: false,
+      errors: { back: "The back includes a word that isn't allowed. Please reword it." },
+    });
+  });
+
+  it("reports a missing side before a blocked word", () => {
+    expect(validateCard({ front: "", back: "shit" })).toEqual({
+      ok: false,
+      errors: {
+        front: "Front is required.",
+        back: "The back includes a word that isn't allowed. Please reword it.",
+      },
+    });
+  });
+});
