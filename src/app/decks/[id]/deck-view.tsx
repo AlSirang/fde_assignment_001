@@ -1,31 +1,22 @@
 import { notFound } from "next/navigation";
-import { db, type Card, type Deck } from "@/lib/db";
-import { isUuid } from "@/lib/ids";
+import { loadDeckWithCards } from "@/lib/queries";
 import { AddCardForm } from "./add-card-form";
+import { LoadError } from "./load-error";
+import { StudyButton } from "./study-button";
 
 export async function DeckView({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
-  if (!isUuid(id)) notFound();
-
-  const { data: deck, error: deckError } = await db()
-    .from("decks")
-    .select("id, name, created_at")
-    .eq("id", id)
-    .maybeSingle<Deck>();
-  if (deckError) return <LoadError what="deck" message={deckError.message} />;
-  if (!deck) notFound();
-
-  const { data, error } = await db()
-    .from("cards")
-    .select("id, deck_id, front, back, box, created_at")
-    .eq("deck_id", id)
-    .order("created_at", { ascending: true });
-  if (error) return <LoadError what="cards" message={error.message} />;
-  const cards = (data ?? []) as Card[];
+  const result = await loadDeckWithCards(id);
+  if (result.status === "not-found") notFound();
+  if (result.status === "error") return <LoadError />;
+  const { deck, cards } = result;
 
   return (
     <>
-      <h1 className="mt-6 text-3xl font-bold break-words">{deck.name}</h1>
+      <div className="mt-6 flex items-start justify-between gap-4">
+        <h1 className="text-3xl font-bold break-words">{deck.name}</h1>
+        <StudyButton deckId={deck.id} cardCount={cards.length} />
+      </div>
       <AddCardForm deckId={deck.id} />
 
       <h2 className="mt-10 mb-3 text-xl font-semibold">Cards ({cards.length})</h2>
@@ -50,7 +41,3 @@ export async function DeckView({ params }: { params: Promise<{ id: string }> }) 
   );
 }
 
-function LoadError({ what, message }: { what: string; message: string }) {
-  console.error(`Loading ${what} failed:`, message);
-  return <p className="mt-6 text-sm text-red-600">Could not load this {what}. Please refresh.</p>;
-}

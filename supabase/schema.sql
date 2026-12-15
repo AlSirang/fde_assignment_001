@@ -29,3 +29,6 @@ create index if not exists cards_deck_id_created_at_idx
 alter table public.cards enable row level security;
 
 grant select, insert on public.cards to service_role;
+
+-- Study sessions move cards between boxes; only the box column is writable.
+grant update (box) on public.cards to service_role;
