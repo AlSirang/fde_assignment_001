@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
-import { Atkinson_Hyperlegible, Literata } from "next/font/google";
+import { Atkinson_Hyperlegible_Next, Literata } from "next/font/google";
 import { SiteHeader } from "./site-header";
 import "./globals.css";
 
-const atkinson = Atkinson_Hyperlegible({
+// Interface font, made for low-vision readers. "Next" adds many more accented
+// letters than the original (e.g. Vietnamese, Turkish, Polish).
+const atkinson = Atkinson_Hyperlegible_Next({
   variable: "--font-atkinson",
-  subsets: ["latin"],
-  weight: ["400", "700"],
+  subsets: ["latin", "latin-ext"],
 });
 
 // A serif made for long reading, used for card text.

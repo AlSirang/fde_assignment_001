@@ -14,10 +14,10 @@
 }
 
 @theme inline {
-  /* Letters a web font lacks (some Vietnamese, Greek, Arabic, Japanese) go to
-     next/font's size-matched Arial/Times fallback; the generic families after it
-     keep the same style on devices without those (Android, Linux). */
-  --font-sans: var(--font-atkinson), ui-sans-serif, system-ui, sans-serif;
+  /* Letters a web font lacks (Greek, Cyrillic, Arabic, Japanese) come from the
+     system font. Arabic is named because macOS otherwise picks an Urdu
+     calligraphic style (Noto Nastaliq) for it; Segoe UI covers Windows. */
+  --font-sans: var(--font-atkinson), system-ui, "Geeza Pro", "Segoe UI", Arial, sans-serif;
   --font-read: var(--font-literata), ui-serif, Georgia, serif;
 }
 
