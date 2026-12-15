@@ -25,9 +25,9 @@ npm run dev                  # http://localhost:3000
 
 Environment variables (server-only; never commit them):
 
-| Variable | Where to find it |
-|---|---|
-| `SUPABASE_URL` | Supabase dashboard → Project Settings → API |
+| Variable              | Where to find it                                              |
+| --------------------- | ------------------------------------------------------------- |
+| `SUPABASE_URL`        | Supabase dashboard → Project Settings → API                   |
 | `SUPABASE_SECRET_KEY` | Supabase dashboard → Project Settings → API keys (secret key) |
 
 The secret key is only used in server code. The browser never talks to
@@ -35,18 +35,17 @@ Supabase directly.
 
 ## Database setup
 
-Paste the contents of `supabase/schema.sql` into the Supabase SQL editor and
-run it. It is safe to re-run. Row Level Security is enabled with no policies,
-so only the server (using the secret key) can read or write data.
+Run the SQL in `supabase/schema.sql` in the Supabase SQL editor.
+(The tables are added in later tickets; this file does not exist yet.)
 
 ## Commands
 
-| Command | What it does |
-|---|---|
-| `npm run dev` | Start the dev server |
-| `npm test` | Run the Vitest unit tests |
-| `npm run lint` | Lint with ESLint |
-| `npm run build` | Production build |
+| Command         | What it does              |
+| --------------- | ------------------------- |
+| `npm run dev`   | Start the dev server      |
+| `npm test`      | Run the Vitest unit tests |
+| `npm run lint`  | Lint with ESLint          |
+| `npm run build` | Production build          |
 
 ## Docs
 
