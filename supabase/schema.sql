@@ -5,6 +5,12 @@ create table if not exists public.decks (
   created_at timestamptz not null default now()
 );
 
+-- Deck names: 1 to 100 characters, matching validateDeckName (PRD story 4).
+-- Dropped and re-added so re-running this file also fixes an older limit.
+alter table public.decks drop constraint if exists decks_name_check;
+alter table public.decks
+  add constraint decks_name_check check (char_length(name) between 1 and 100);
+
 -- RLS on with no policies: only the server's secret key can read or write.
 alter table public.decks enable row level security;
 
