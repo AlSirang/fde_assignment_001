@@ -9,7 +9,7 @@ export function StudyButton({ deckId, cardCount }: { deckId: string; cardCount: 
         <button type="button" disabled aria-describedby="study-hint" className={primaryButton}>
           Study
         </button>
-        <p id="study-hint" className="text-sm text-ink-soft">
+        <p id="study-hint" className="text-sm text-muted">
           Add a card to start studying
         </p>
       </div>

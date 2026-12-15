@@ -25,7 +25,7 @@ export function AddCardForm({ deckId }: { deckId: string }) {
   return (
     <form
       action={formAction}
-      className="mt-8 rounded-md border border-rule bg-card p-5"
+      className="mt-8 rounded-lg border border-line bg-card p-5"
       noValidate
     >
       <h2 className="text-xl font-bold">Add a card</h2>

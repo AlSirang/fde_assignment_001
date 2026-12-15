@@ -8,7 +8,7 @@ export function BoxPips({ box }: { box: number }) {
       {Array.from({ length: MAX_BOX }, (_, i) => (
         <span
           key={i}
-          className={`h-3 w-1.5 rounded-sm ${i < box ? "bg-ballpoint" : "border border-field bg-card"}`}
+          className={`h-3 w-1.5 rounded-sm ${i < box ? "bg-pine" : "border border-field bg-card"}`}
         />
       ))}
     </span>

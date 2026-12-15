@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Atkinson_Hyperlegible, Kalam } from "next/font/google";
+import { Atkinson_Hyperlegible, Literata } from "next/font/google";
 import { SiteHeader } from "./site-header";
 import "./globals.css";
 
@@ -9,11 +9,10 @@ const atkinson = Atkinson_Hyperlegible({
   weight: ["400", "700"],
 });
 
-// Handwriting, used only for what is written on a card.
-const kalam = Kalam({
-  variable: "--font-kalam",
+// A serif made for long reading, used for card text.
+const literata = Literata({
+  variable: "--font-literata",
   subsets: ["latin"],
-  weight: ["400", "700"],
 });
 
 export const metadata: Metadata = {
@@ -23,7 +22,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${atkinson.variable} ${kalam.variable} h-full antialiased`}>
+    <html lang="en" className={`${atkinson.variable} ${literata.variable} h-full antialiased`}>
       <body className="flex min-h-full flex-col font-sans text-base">
         <SiteHeader />
         <main className="mx-auto w-full max-w-2xl flex-1 px-6 pt-8 pb-20 sm:pt-12">{children}</main>

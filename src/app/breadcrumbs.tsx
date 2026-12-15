@@ -11,7 +11,7 @@ export function Breadcrumbs({ trail }: { trail: Crumb[] }) {
         {trail.map((crumb, i) => (
           <li key={i} className="flex min-w-0 items-center gap-2">
             {i > 0 && (
-              <span aria-hidden className="text-ink-soft">
+              <span aria-hidden className="text-muted">
                 /
               </span>
             )}
@@ -20,7 +20,7 @@ export function Breadcrumbs({ trail }: { trail: Crumb[] }) {
                 {crumb.label}
               </Link>
             ) : (
-              <span aria-current="page" className="break-words text-ink-soft">
+              <span aria-current="page" className="break-words text-muted">
                 {crumb.label}
               </span>
             )}

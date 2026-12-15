@@ -26,7 +26,7 @@ export async function DeckList() {
         <li key={deck.id}>
           <Link
             href={`/decks/${deck.id}`}
-            className={`block px-4 py-4 text-lg font-bold break-words hover:bg-desk/60 focus-visible:ring-inset ${focusRing}`}
+            className={`block px-4 py-4 text-lg font-bold break-words hover:bg-paper focus-visible:ring-inset ${focusRing}`}
           >
             {deck.name}
           </Link>

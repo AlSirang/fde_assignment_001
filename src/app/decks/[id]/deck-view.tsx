@@ -31,9 +31,9 @@ export async function DeckView({ params }: { params: Promise<{ id: string }> }) 
         <ul className={sheet}>
           {cards.map((card) => (
             <li key={card.id} className="flex items-start gap-4 px-4 py-3">
-              <div className="min-w-0 flex-1 font-hand">
-                <p className="text-lg font-bold break-words">{card.front}</p>
-                <p className="text-ink-soft break-words">{card.back}</p>
+              <div className="min-w-0 flex-1 font-read">
+                <p className="text-lg font-semibold break-words">{card.front}</p>
+                <p className="mt-1 text-muted break-words">{card.back}</p>
               </div>
               <span className="mt-2">
                 <BoxPips box={card.box} />
