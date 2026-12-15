@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 
 const face =
-  "flex min-h-[55vh] flex-col items-center justify-center gap-4 rounded-xl bg-card px-6 py-10 text-center shadow-[0_1px_2px_rgb(35_48_46/0.08),0_16px_40px_-16px_rgb(35_48_46/0.25)] sm:min-h-[420px] sm:px-12";
+  "flex min-h-[55vh] flex-col items-center justify-center gap-4 rounded-xl bg-card px-6 py-10 text-center shadow-[0_1px_2px_rgb(35_48_46/0.08),0_16px_40px_-16px_rgb(35_48_46/0.25)] sm:min-h-[360px] sm:px-12";
 
 const side = "text-sm text-muted";
 
@@ -29,6 +29,7 @@ export function FlipCard({
         <div className={`flip-front ${face}`} aria-hidden={flipped} inert={flipped}>
           <p className={side}>Question</p>
           <p className="font-read text-3xl leading-snug font-semibold break-words sm:text-4xl">{front}</p>
+          {onFlip && <p className={`mt-2 ${side}`}>Tap or click the card to see the answer</p>}
         </div>
         <div className={`flip-back ${face}`} aria-hidden={!flipped} inert={!flipped}>
           {/* The question stays on the back, so you can check your answer against it. */}

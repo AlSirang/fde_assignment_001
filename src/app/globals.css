@@ -78,3 +78,13 @@ body {
     opacity: 1;
   }
 }
+
+/* Browser surfaces in the palette, not the defaults. */
+::selection {
+  background: color-mix(in srgb, var(--color-pine) 22%, transparent);
+  color: var(--color-ink);
+}
+
+input {
+  caret-color: var(--color-pine);
+}
