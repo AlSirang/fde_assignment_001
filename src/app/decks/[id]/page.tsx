@@ -1,20 +1,14 @@
-import { Suspense } from "react";
-import { Breadcrumbs } from "@/app/breadcrumbs";
-import { muted } from "@/app/ui";
+import { notFound } from "next/navigation";
+import { loadDeckWithCards } from "@/lib/queries";
 import { DeckView } from "./deck-view";
+import { LoadError } from "./load-error";
 
-// Not async: the static shell renders at once; the deck streams in behind Suspense.
-export default function DeckPage({ params }: PageProps<"/decks/[id]">) {
-  return (
-    <Suspense
-      fallback={
-        <>
-          <Breadcrumbs trail={[{ label: "All decks", href: "/" }]} />
-          <p className={`mt-6 ${muted}`}>Loading deck…</p>
-        </>
-      }
-    >
-      <DeckView params={params} />
-    </Suspense>
-  );
+// Rendered on the server: the page is sent once the deck and its cards are loaded.
+// notFound() is called here, in the page itself, so the 404 page is server-rendered too.
+export default async function DeckPage({ params }: PageProps<"/decks/[id]">) {
+  const { id } = await params;
+  const result = await loadDeckWithCards(id);
+  if (result.status === "not-found") notFound();
+  if (result.status === "error") return <LoadError />;
+  return <DeckView deck={result.deck} cards={result.cards} />;
 }

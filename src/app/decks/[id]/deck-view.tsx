@@ -1,19 +1,11 @@
-import { notFound } from "next/navigation";
 import { BoxPips } from "@/app/box-pips";
 import { Breadcrumbs } from "@/app/breadcrumbs";
 import { emptyState, muted, sheet } from "@/app/ui";
-import { loadDeckWithCards } from "@/lib/queries";
+import type { Card, Deck } from "@/lib/db";
 import { AddCardForm } from "./add-card-form";
-import { LoadError } from "./load-error";
 import { StudyButton } from "./study-button";
 
-export async function DeckView({ params }: { params: Promise<{ id: string }> }) {
-  const { id } = await params;
-  const result = await loadDeckWithCards(id);
-  if (result.status === "not-found") notFound();
-  if (result.status === "error") return <LoadError />;
-  const { deck, cards } = result;
-
+export function DeckView({ deck, cards }: { deck: Deck; cards: Card[] }) {
   return (
     <>
       <Breadcrumbs trail={[{ label: "All decks", href: "/" }, { label: deck.name }]} />

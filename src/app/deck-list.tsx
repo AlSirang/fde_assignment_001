@@ -7,7 +7,7 @@ import { deckSummary } from "@/lib/deck-summary";
 type DeckRow = Deck & { cards: { box: number }[] };
 
 export async function DeckList() {
-  await connection(); // always read fresh decks per request
+  await connection(); // render per request, never at build time, so decks are always fresh
   const { data, error } = await db()
     .from("decks")
     .select("id, name, created_at, cards(box)")

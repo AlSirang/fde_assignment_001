@@ -1,18 +1,10 @@
-import { notFound } from "next/navigation";
 import { Breadcrumbs } from "@/app/breadcrumbs";
 import { emptyState } from "@/app/ui";
 import { buildStudyQueue } from "@/lib/leitner";
-import { loadDeckWithCards } from "@/lib/queries";
-import { LoadError } from "../load-error";
+import type { Card, Deck } from "@/lib/db";
 import { StudySession, type StudyCard } from "./study-session";
 
-export async function StudyView({ params }: { params: Promise<{ id: string }> }) {
-  const { id } = await params;
-  const result = await loadDeckWithCards(id);
-  if (result.status === "not-found") notFound();
-  if (result.status === "error") return <LoadError />;
-  const { deck, cards } = result;
-
+export function StudyView({ deck, cards }: { deck: Deck; cards: Card[] }) {
   // Only what the session shows goes to the browser.
   const queue: StudyCard[] = buildStudyQueue(cards).map(({ id, front, back }) => ({ id, front, back }));
 
