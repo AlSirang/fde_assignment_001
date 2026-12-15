@@ -11,11 +11,12 @@ export default function Home() {
         Cards you know move up a box. Cards you miss go back to box 1.
       </p>
 
-      <NewDeckForm />
-
-      <Suspense fallback={<p className={`mt-8 ${muted}`}>Loading decks…</p>}>
+      {/* The list sits under the heading it belongs to; creating a deck comes second. */}
+      <Suspense fallback={<p className={`mt-6 ${muted}`}>Loading decks…</p>}>
         <DeckList />
       </Suspense>
+
+      <NewDeckForm />
     </>
   );
 }

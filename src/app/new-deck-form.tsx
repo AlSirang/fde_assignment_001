@@ -10,7 +10,7 @@ export function NewDeckForm() {
   const [state, formAction, pending] = useActionState(createDeck, initialState);
 
   return (
-    <form action={formAction} className="mt-8" noValidate>
+    <form action={formAction} className="mt-12" noValidate>
       <label htmlFor="deck-name" className={label}>
         New deck
       </label>

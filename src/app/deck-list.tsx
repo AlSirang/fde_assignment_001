@@ -15,16 +15,16 @@ export async function DeckList() {
 
   if (error) {
     console.error("Loading decks failed:", error.message);
-    return <p className={`mt-8 ${alert}`}>Could not load decks. Refresh the page to try again.</p>;
+    return <p className={`mt-6 ${alert}`}>Could not load decks. Refresh the page to try again.</p>;
   }
 
   const decks = (data ?? []) as DeckRow[];
   if (decks.length === 0) {
-    return <p className={`mt-8 ${emptyState}`}>No decks yet. Name your first one above.</p>;
+    return <p className={`mt-6 ${emptyState}`}>No decks yet. Name your first one below.</p>;
   }
 
   return (
-    <ul className={`mt-8 ${sheet}`}>
+    <ul className={`mt-6 ${sheet}`}>
       {decks.map((deck) => (
         <li key={deck.id}>
           <Link
