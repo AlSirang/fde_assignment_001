@@ -14,8 +14,11 @@
 }
 
 @theme inline {
-  --font-sans: var(--font-atkinson);
-  --font-read: var(--font-literata);
+  /* Letters a web font lacks (some Vietnamese, Greek, Arabic, Japanese) go to
+     next/font's size-matched Arial/Times fallback; the generic families after it
+     keep the same style on devices without those (Android, Linux). */
+  --font-sans: var(--font-atkinson), ui-sans-serif, system-ui, sans-serif;
+  --font-read: var(--font-literata), ui-serif, Georgia, serif;
 }
 
 :root {

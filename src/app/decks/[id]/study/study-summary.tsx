@@ -22,7 +22,7 @@ export function StudySummary({
   return (
     <section className="mt-6" aria-labelledby="summary-heading">
       <div className="flex min-h-[40vh] flex-col items-center justify-center gap-3 rounded-xl bg-card px-6 py-10 text-center shadow-[0_16px_40px_-16px_rgb(35_48_46/0.25)] sm:min-h-[320px]">
-        <h2 id="summary-heading" className="font-read text-3xl font-semibold">
+        <h2 id="summary-heading" className="text-3xl font-bold tracking-tight">
           Session complete
         </h2>
         <p className="text-lg" aria-live="polite">
