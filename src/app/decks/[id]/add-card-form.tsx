@@ -4,7 +4,7 @@ import { useActionState } from "react";
 import { createCard, type CreateCardState } from "@/app/actions";
 import { LimitedInput } from "@/app/limited-input";
 import { alert, label, primaryButton } from "@/app/ui";
-import { CARD_FIELD_MAX } from "@/lib/validation";
+import { CARD_FIELD_MAX } from "@/lib/limits";
 
 const initialState: CreateCardState = {
   errors: {},

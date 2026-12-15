@@ -2,7 +2,7 @@
 
 import { useActionState } from "react";
 import { createDeck, type CreateDeckState } from "@/app/actions";
-import { DECK_NAME_MAX } from "@/lib/validation";
+import { DECK_NAME_MAX } from "@/lib/limits";
 import { LimitedInput } from "./limited-input";
 import { label, primaryButton } from "./ui";
 
