@@ -1,8 +1,12 @@
 import {
+  asteriskCensorStrategy,
   DataSet,
   englishDataset,
   englishRecommendedTransformers,
+  keepStartCensorStrategy,
+  pattern,
   RegExpMatcher,
+  TextCensor,
 } from "obscenity";
 
 // English offensive-word filter for text that other people will see. Server-only
@@ -20,7 +24,9 @@ const STUDY_WORDS = new Set([
 
 const dataset = new DataSet<{ originalWord: string }>()
   .addAll(englishDataset)
-  .removePhrasesIf((phrase) => STUDY_WORDS.has(phrase.metadata?.originalWord ?? ""));
+  .removePhrasesIf((phrase) => STUDY_WORDS.has(phrase.metadata?.originalWord ?? ""))
+  // Spellings the dataset misses.
+  .addPhrase((phrase) => phrase.setMetadata({ originalWord: "phuck" }).addPattern(pattern`|phuck`));
 
 const matcher = new RegExpMatcher({
   ...dataset.build(),
@@ -36,8 +42,22 @@ function joinSpelledOut(text: string): string {
   return text.replace(SPELLED_OUT, (run) => run.replace(/[^\p{L}]/gu, ""));
 }
 
+// "fuck you" -> "f*** you": keeps the first letter so the text still reads.
+const censor = new TextCensor().setStrategy(keepStartCensorStrategy(asteriskCensorStrategy()));
+
 export function containsBlockedWord(text: string): boolean {
   if (matcher.hasMatch(text)) return true;
   const joined = joinSpelledOut(text);
   return joined !== text && matcher.hasMatch(joined);
+}
+
+// For showing text that was saved before the filter existed: masks each blocked
+// word, including spelled-out ones ("f u c k" -> "f * * *"), and leaves the rest.
+export function censorBlockedWords(text: string): string {
+  const spelledOut = text.replace(SPELLED_OUT, (run) => {
+    if (!matcher.hasMatch(run.replace(/[^\p{L}]/gu, ""))) return run;
+    let first = true;
+    return run.replace(/\p{L}/gu, (letter) => (first ? ((first = false), letter) : "*"));
+  });
+  return censor.applyTo(spelledOut, matcher.getAllMatches(spelledOut));
 }

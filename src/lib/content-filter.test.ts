@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { containsBlockedWord } from "@/lib/content-filter";
+import { censorBlockedWords, containsBlockedWord } from "@/lib/content-filter";
 
 describe("containsBlockedWord", () => {
   it("blocks a plain offensive word", () => {
@@ -57,5 +57,34 @@ describe("containsBlockedWord", () => {
 
   it("allows empty text", () => {
     expect(containsBlockedWord("")).toBe(false);
+  });
+});
+
+describe("censorBlockedWords", () => {
+  it("masks a blocked word but keeps its first letter", () => {
+    expect(censorBlockedWords("fuck you")).toBe("f*** you");
+    expect(censorBlockedWords("SHIT happens")).toBe("S*** happens");
+  });
+
+  it("masks disguised spellings", () => {
+    expect(containsBlockedWord(censorBlockedWords("sh1t and fuuuck"))).toBe(false);
+  });
+
+  it("masks spelled-out words", () => {
+    const masked = censorBlockedWords("f u c k you");
+    expect(masked).toBe("f * * * you");
+    expect(containsBlockedWord(masked)).toBe(false);
+  });
+
+  it("leaves clean text and study words untouched", () => {
+    for (const text of ["Spanish verbs", "Author of Moby Dick?", "Scunthorpe", "ما هي عاصمة اليابان؟", "🍎 + 🍌 = ?", ""]) {
+      expect(censorBlockedWords(text), text).toBe(text);
+    }
+  });
+});
+
+describe("blocked-word list additions", () => {
+  it("blocks phuck", () => {
+    expect(containsBlockedWord("phuck you")).toBe(true);
   });
 });

@@ -2,6 +2,7 @@ import Link from "next/link";
 import { connection } from "next/server";
 import { alert, emptyState, focusRing, sheet } from "@/app/ui";
 import { db, type Deck } from "@/lib/db";
+import { censorBlockedWords } from "@/lib/content-filter";
 import { deckSummary } from "@/lib/deck-summary";
 
 type DeckRow = Deck & { cards: { box: number }[] };
@@ -18,7 +19,8 @@ export async function DeckList() {
     return <p className={`mt-6 ${alert}`}>Could not load decks. Refresh the page to try again.</p>;
   }
 
-  const decks = (data ?? []) as DeckRow[];
+  // Names saved before the word filter existed are masked on the way out.
+  const decks = ((data ?? []) as DeckRow[]).map((deck) => ({ ...deck, name: censorBlockedWords(deck.name) }));
   if (decks.length === 0) {
     return <p className={`mt-6 ${emptyState}`}>No decks yet. Name your first one below.</p>;
   }
