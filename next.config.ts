@@ -1,9 +1,8 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
-  cacheComponents: true,
-  partialPrefetching: true,
+  // No cacheComponents/partial prerendering: every page waits for its data and
+  // sends complete HTML (decks and cards included), with no "Loading…" step.
   turbopack: {
     rules: {
       "*.css": {

@@ -1,17 +1,14 @@
-import Link from "next/link";
-import { Suspense } from "react";
+import { notFound } from "next/navigation";
+import { loadDeckWithCards } from "@/lib/queries";
 import { DeckView } from "./deck-view";
+import { LoadError } from "./load-error";
 
-// Not async: the static shell renders at once; the deck streams in behind Suspense.
-export default function DeckPage({ params }: PageProps<"/decks/[id]">) {
-  return (
-    <main className="mx-auto w-full max-w-2xl px-6 py-16">
-      <Link href="/" className="text-sm underline-offset-4 hover:underline">
-        ← All decks
-      </Link>
-      <Suspense fallback={<p className="mt-6 text-sm opacity-70">Loading deck…</p>}>
-        <DeckView params={params} />
-      </Suspense>
-    </main>
-  );
+// Rendered on the server: the page is sent once the deck and its cards are loaded.
+// notFound() is called here, in the page itself, so the 404 page is server-rendered too.
+export default async function DeckPage({ params }: PageProps<"/decks/[id]">) {
+  const { id } = await params;
+  const result = await loadDeckWithCards(id);
+  if (result.status === "not-found") notFound();
+  if (result.status === "error") return <LoadError />;
+  return <DeckView deck={result.deck} cards={result.cards} />;
 }

@@ -1,3 +1,11 @@
+import { Breadcrumbs } from "@/app/breadcrumbs";
+import { alert } from "@/app/ui";
+
 export function LoadError() {
-  return <p className="mt-6 text-sm text-red-600">Could not load this deck. Please refresh.</p>;
+  return (
+    <>
+      <Breadcrumbs trail={[{ label: "All decks", href: "/" }]} />
+      <p className={`mt-6 ${alert}`}>Could not load this deck. Refresh the page to try again.</p>
+    </>
+  );
 }

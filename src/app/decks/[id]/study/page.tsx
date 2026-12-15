@@ -1,12 +1,13 @@
-import { Suspense } from "react";
+import { notFound } from "next/navigation";
+import { loadDeckWithCards } from "@/lib/queries";
+import { LoadError } from "../load-error";
 import { StudyView } from "./study-view";
 
-export default function StudyPage({ params }: PageProps<"/decks/[id]/study">) {
-  return (
-    <main className="mx-auto w-full max-w-2xl px-6 py-16">
-      <Suspense fallback={<p className="text-sm opacity-70">Loading cards…</p>}>
-        <StudyView params={params} />
-      </Suspense>
-    </main>
-  );
+// Rendered on the server: the page is sent once the study queue is built.
+export default async function StudyPage({ params }: PageProps<"/decks/[id]/study">) {
+  const { id } = await params;
+  const result = await loadDeckWithCards(id);
+  if (result.status === "not-found") notFound();
+  if (result.status === "error") return <LoadError />;
+  return <StudyView deck={result.deck} cards={result.cards} />;
 }
