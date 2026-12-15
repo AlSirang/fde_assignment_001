@@ -10,7 +10,7 @@ export function DeckView({ deck, cards }: { deck: Deck; cards: Card[] }) {
     <>
       <Breadcrumbs trail={[{ label: "All decks", href: "/" }, { label: deck.name }]} />
       <div className="mt-4 flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
-        <h1 className="min-w-0 text-4xl font-bold tracking-tight break-words">{deck.name}</h1>
+        <h1 dir="auto" className="min-w-0 text-4xl font-bold tracking-tight break-words">{deck.name}</h1>
         <StudyButton deckId={deck.id} cardCount={cards.length} />
       </div>
 
@@ -29,8 +29,8 @@ export function DeckView({ deck, cards }: { deck: Deck; cards: Card[] }) {
           {cards.map((card) => (
             <li key={card.id} className="flex items-start gap-4 px-4 py-3">
               <div className="min-w-0 flex-1 font-read">
-                <p className="text-lg font-semibold break-words">{card.front}</p>
-                <p className="mt-1 text-muted break-words">{card.back}</p>
+                <p dir="auto" className="text-lg font-semibold break-words">{card.front}</p>
+                <p dir="auto" className="mt-1 text-muted break-words">{card.back}</p>
               </div>
               <span className="mt-2">
                 <BoxPips box={card.box} />

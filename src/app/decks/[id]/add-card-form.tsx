@@ -2,7 +2,9 @@
 
 import { useActionState } from "react";
 import { createCard, type CreateCardState } from "@/app/actions";
-import { alert, fieldError, input, label, primaryButton } from "@/app/ui";
+import { LimitedInput } from "@/app/limited-input";
+import { alert, label, primaryButton } from "@/app/ui";
+import { CARD_FIELD_MAX } from "@/lib/validation";
 
 const initialState: CreateCardState = {
   errors: {},
@@ -15,6 +17,8 @@ const fields = [
   { name: "back", label: "Back (answer)" },
 ] as const;
 
+// The server action, bound to this deck, is the form action itself, so the form
+// also posts before the page's JavaScript has loaded.
 export function AddCardForm({ deckId }: { deckId: string }) {
   const [state, formAction, pending] = useActionState(
     createCard.bind(null, deckId),
@@ -23,31 +27,22 @@ export function AddCardForm({ deckId }: { deckId: string }) {
   const { errors, values } = state;
 
   return (
-    <form
-      action={formAction}
-      className="mt-8 rounded-lg border border-line bg-card p-5"
-      noValidate
-    >
+    <form action={formAction} className="mt-8 rounded-lg border border-line bg-card p-5" noValidate>
       <h2 className="text-xl font-bold">Add a card</h2>
       <div className="mt-4 grid gap-4 sm:grid-cols-2">
         {fields.map((field) => (
           <div key={field.name}>
-            <label htmlFor={`card-${field.name}`} className={label}>
+            <label htmlFor={`card-${field.name}`} className={`mb-1 ${label}`}>
               {field.label}
             </label>
-            <input
+            <LimitedInput
               key={`${field.name}-${state.attempt}`}
               id={`card-${field.name}`}
               name={field.name}
-              type="text"
+              max={CARD_FIELD_MAX}
               defaultValue={values[field.name]}
-              aria-invalid={errors[field.name] ? true : undefined}
-              aria-describedby={`card-${field.name}-error`}
-              className={`mt-1 ${input}`}
+              error={errors[field.name]}
             />
-            <p id={`card-${field.name}-error`} aria-live="polite" className={fieldError}>
-              {errors[field.name]}
-            </p>
           </div>
         ))}
       </div>

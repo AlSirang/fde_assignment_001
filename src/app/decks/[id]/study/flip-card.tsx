@@ -28,14 +28,14 @@ export function FlipCard({
       <div className="flip-inner">
         <div className={`flip-front ${face}`} aria-hidden={flipped} inert={flipped}>
           <p className={side}>Question</p>
-          <p className="font-read text-3xl leading-snug font-semibold break-words sm:text-4xl">{front}</p>
+          <p dir="auto" className="font-read text-3xl leading-snug font-semibold max-w-full wrap-anywhere sm:text-4xl">{front}</p>
           {onFlip && <p className={`mt-2 ${side}`}>Tap or click the card to see the answer</p>}
         </div>
         <div className={`flip-back ${face}`} aria-hidden={!flipped} inert={!flipped}>
           {/* The question stays on the back, so you can check your answer against it. */}
-          <p className="font-read max-w-prose text-base text-muted break-words sm:text-lg">{front}</p>
+          <p dir="auto" className="font-read max-w-prose text-base text-muted max-w-full wrap-anywhere sm:text-lg">{front}</p>
           <span aria-hidden className="h-px w-12 bg-line" />
-          <p className="font-read text-2xl leading-relaxed break-words sm:text-3xl">{back}</p>
+          <p dir="auto" className="font-read text-2xl leading-relaxed max-w-full wrap-anywhere sm:text-3xl">{back}</p>
         </div>
       </div>
     </div>
