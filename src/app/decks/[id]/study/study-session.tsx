@@ -3,13 +3,14 @@
 import Link from "next/link";
 import { useReducer, useState } from "react";
 import { answerCard } from "@/app/actions";
+import { alert, missedButton, muted, primaryButton, secondaryButton } from "@/app/ui";
 import type { Card } from "@/lib/db";
 import { currentCard, startSession, studyReducer } from "@/lib/study-session";
+import { IndexCard } from "./index-card";
 
 export type StudyCard = Pick<Card, "id" | "front" | "back">;
 
-const primary = "rounded bg-black px-4 py-2 text-white disabled:opacity-50";
-const secondary = "rounded border border-gray-300 px-4 py-2 disabled:opacity-50";
+const actions = "mt-6 flex flex-col gap-3 sm:flex-row";
 
 // `cards` is copied into the session when it starts. Saving an answer refreshes this
 // page's props with the new order, but the running session keeps its own queue.
@@ -34,16 +35,16 @@ export function StudySession({ deckId, cards }: { deckId: string; cards: StudyCa
 
   if (!card) {
     return (
-      <section className="mt-8 rounded border border-gray-200 p-6">
-        <h2 className="text-xl font-semibold">Session complete</h2>
-        <p className="mt-2">
-          Got it: <strong>{state.right}</strong> · Missed: <strong>{state.wrong}</strong>
-        </p>
-        <div className="mt-6 flex gap-3">
-          <button type="button" className={primary} onClick={() => dispatch({ type: "restart", cards })}>
+      <section className="mt-6" aria-labelledby="summary-heading">
+        <IndexCard
+          front={<span id="summary-heading">Session complete</span>}
+          back={`You got ${state.right} right and missed ${state.wrong}.`}
+        />
+        <div className={actions}>
+          <button type="button" className={primaryButton} onClick={() => dispatch({ type: "restart", cards })}>
             Study again
           </button>
-          <Link href={`/decks/${deckId}`} className={secondary}>
+          <Link href={`/decks/${deckId}`} className={secondaryButton}>
             Back to deck
           </Link>
         </div>
@@ -52,31 +53,32 @@ export function StudySession({ deckId, cards }: { deckId: string; cards: StudyCa
   }
 
   return (
-    <section className="mt-8 rounded border border-gray-200 p-6">
-      <p className="text-sm opacity-70">
+    <section className="mt-6" aria-label="Study card">
+      <p className={`mb-3 ${muted}`} aria-live="polite">
         Card {state.index + 1} of {state.queue.length}
       </p>
-      <p className="mt-4 text-xl font-medium break-words">{card.front}</p>
+      <IndexCard key={card.id} front={card.front} back={state.revealed ? card.back : undefined} />
+      {/* Distinct keys: a fresh "Got it" button, so a double-click on "Show answer" can't grade. */}
       {state.revealed ? (
-        <>
-          <p className="mt-4 border-t border-gray-200 pt-4 text-lg break-words">{card.back}</p>
-          <div className="mt-6 flex gap-3">
-            <button type="button" className={primary} disabled={saving} onClick={() => grade(true)}>
-              Got it
-            </button>
-            <button type="button" className={secondary} disabled={saving} onClick={() => grade(false)}>
-              Missed it
-            </button>
-          </div>
-        </>
+        <div key="grade" className={actions}>
+          <button type="button" className={`${primaryButton} sm:flex-1`} disabled={saving} onClick={() => grade(true)}>
+            Got it
+          </button>
+          <button type="button" className={`${missedButton} sm:flex-1`} disabled={saving} onClick={() => grade(false)}>
+            Missed it
+          </button>
+        </div>
       ) : (
-        <button type="button" className={`${primary} mt-6`} onClick={() => dispatch({ type: "reveal" })}>
-          Show answer
-        </button>
+        <div key="reveal" className={actions}>
+          <button type="button" className={primaryButton} onClick={() => dispatch({ type: "reveal" })}>
+            Show answer
+          </button>
+        </div>
       )}
-      <p aria-live="polite" className={`mt-3 text-sm ${saving ? "opacity-70" : "text-red-600"}`}>
-        {saving ? "Saving…" : error}
-      </p>
+      <div aria-live="polite" className="mt-3">
+        {saving && <p className={muted}>Saving…</p>}
+        {!saving && error && <p className={alert}>{error}</p>}
+      </div>
     </section>
   );
 }

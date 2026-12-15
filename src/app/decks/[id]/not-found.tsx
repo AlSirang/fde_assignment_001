@@ -1,15 +1,16 @@
 import Link from "next/link";
+import { muted, primaryButton } from "@/app/ui";
 
 export default function DeckNotFound() {
   return (
-    <main className="mx-auto w-full max-w-2xl px-6 py-16">
-      <h1 className="text-3xl font-bold">Deck not found</h1>
-      <p className="mt-2 text-sm opacity-70">
-        This deck doesn&apos;t exist. It may have been mistyped or removed.
+    <>
+      <h1 className="text-4xl font-bold tracking-tight">Deck not found</h1>
+      <p className={`mt-2 ${muted}`}>
+        This deck doesn&apos;t exist. The link may be mistyped, or the deck was removed.
       </p>
-      <Link href="/" className="mt-6 inline-block underline-offset-4 hover:underline">
-        ← Back to all decks
+      <Link href="/" className={`mt-6 ${primaryButton}`}>
+        Go to all decks
       </Link>
-    </main>
+    </>
   );
 }

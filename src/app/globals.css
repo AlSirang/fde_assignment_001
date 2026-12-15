@@ -1,26 +1,61 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/* StudySprint: index cards on a desk. Light theme only. */
+@theme {
+  --color-desk: #e4e9f0;
+  --color-card: #ffffff;
+  --color-ink: #1e2a44;
+  --color-ink-soft: #4a5672;
+  --color-ballpoint: #2142a8;
+  --color-ballpoint-dark: #18318a;
+  --color-rule: #a9c3e6;
+  --color-field: #7d8aa6; /* input borders: 3.5:1 on white */
+  --color-margin: #c42f3a;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-atkinson);
+  --font-hand: var(--font-kalam);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+:root {
+  color-scheme: light;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-desk);
+  color: var(--color-ink);
+}
+
+/* The ruled lines of an index card, 2rem apart, for text set at leading-8. */
+.ruled {
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0,
+    transparent calc(2rem - 1px),
+    var(--color-rule) calc(2rem - 1px),
+    var(--color-rule) 2rem
+  );
+}
+
+/* The answer being written onto the card: the app's one animation. */
+@keyframes write-in {
+  from {
+    opacity: 0;
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    opacity: 1;
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+.write-in {
+  animation: write-in 450ms ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .write-in {
+    animation: none;
+  }
 }

@@ -1,19 +1,23 @@
 import Link from "next/link";
-
-const buttonClass = "shrink-0 rounded bg-black px-4 py-2 text-white";
+import { primaryButton } from "@/app/ui";
 
 // A link can't be disabled, so an empty deck gets a real disabled button instead.
 export function StudyButton({ deckId, cardCount }: { deckId: string; cardCount: number }) {
   if (cardCount === 0) {
     return (
-      <button type="button" disabled title="Add a card to start studying" className={`${buttonClass} opacity-50`}>
-        Study
-      </button>
+      <div className="flex flex-col items-start gap-1 sm:items-end">
+        <button type="button" disabled aria-describedby="study-hint" className={primaryButton}>
+          Study
+        </button>
+        <p id="study-hint" className="text-sm text-ink-soft">
+          Add a card to start studying
+        </p>
+      </div>
     );
   }
   return (
-    <Link href={`/decks/${deckId}/study`} className={buttonClass}>
-      Study
+    <Link href={`/decks/${deckId}/study`} className={primaryButton}>
+      Study {cardCount} {cardCount === 1 ? "card" : "cards"}
     </Link>
   );
 }
