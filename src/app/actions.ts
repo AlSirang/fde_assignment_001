@@ -76,6 +76,7 @@ export async function createCard(
   }
 
   revalidatePath(`/decks/${deckId}`);
+  revalidatePath("/"); // the deck list shows card counts
   return { errors: {}, values: { front: "", back: "" }, attempt };
 }
 
@@ -112,5 +113,6 @@ export async function answerCard(
 
   revalidatePath(`/decks/${card.deck_id}`);
   revalidatePath(`/decks/${card.deck_id}/study`);
+  revalidatePath("/"); // the deck list shows box-1 counts
   return { error: null };
 }

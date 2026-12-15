@@ -11,7 +11,7 @@ export const secondaryButton = `${buttonBase} border-2 border-pine bg-card text-
 
 export const label = "block text-sm font-bold";
 
-export const input = `min-h-12 w-full rounded-lg border border-field bg-card px-3 py-2 text-ink placeholder:text-muted/80 aria-invalid:border-2 aria-invalid:border-danger ${focusRing}`;
+export const input = `min-h-12 w-full rounded-lg border border-field bg-card px-3 py-2 text-ink placeholder:text-muted aria-invalid:border-2 aria-invalid:border-danger ${focusRing}`;
 
 export const fieldError = "mt-1 text-sm font-bold text-danger";
 

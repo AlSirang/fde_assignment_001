@@ -2,12 +2,15 @@ import Link from "next/link";
 import { connection } from "next/server";
 import { alert, emptyState, focusRing, sheet } from "@/app/ui";
 import { db, type Deck } from "@/lib/db";
+import { deckSummary } from "@/lib/deck-summary";
+
+type DeckRow = Deck & { cards: { box: number }[] };
 
 export async function DeckList() {
   await connection(); // always read fresh decks per request
   const { data, error } = await db()
     .from("decks")
-    .select("id, name, created_at")
+    .select("id, name, created_at, cards(box)")
     .order("created_at", { ascending: true });
 
   if (error) {
@@ -15,7 +18,7 @@ export async function DeckList() {
     return <p className={`mt-8 ${alert}`}>Could not load decks. Refresh the page to try again.</p>;
   }
 
-  const decks = (data ?? []) as Deck[];
+  const decks = (data ?? []) as DeckRow[];
   if (decks.length === 0) {
     return <p className={`mt-8 ${emptyState}`}>No decks yet. Name your first one above.</p>;
   }
@@ -26,9 +29,26 @@ export async function DeckList() {
         <li key={deck.id}>
           <Link
             href={`/decks/${deck.id}`}
-            className={`block px-4 py-4 text-lg font-bold break-words hover:bg-paper focus-visible:ring-inset ${focusRing}`}
+            className={`flex items-center gap-4 px-4 py-4 hover:bg-paper focus-visible:ring-inset ${focusRing}`}
           >
-            {deck.name}
+            <span className="min-w-0 flex-1">
+              <span className="block text-lg font-bold break-words">{deck.name}</span>
+              <span className="mt-0.5 block text-sm text-muted">
+                {deckSummary(deck.cards.map((card) => card.box))}
+              </span>
+            </span>
+            <svg
+              aria-hidden
+              viewBox="0 0 20 20"
+              className="h-5 w-5 shrink-0 text-muted"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            >
+              <path d="M8 4l6 6-6 6" />
+            </svg>
           </Link>
         </li>
       ))}

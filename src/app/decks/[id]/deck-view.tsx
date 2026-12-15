@@ -1,7 +1,7 @@
 import { notFound } from "next/navigation";
 import { BoxPips } from "@/app/box-pips";
 import { Breadcrumbs } from "@/app/breadcrumbs";
-import { emptyState, sheet } from "@/app/ui";
+import { emptyState, muted, sheet } from "@/app/ui";
 import { loadDeckWithCards } from "@/lib/queries";
 import { AddCardForm } from "./add-card-form";
 import { LoadError } from "./load-error";
@@ -24,9 +24,14 @@ export async function DeckView({ params }: { params: Promise<{ id: string }> }) 
 
       <AddCardForm deckId={deck.id} />
 
-      <h2 className="mt-12 mb-3 text-xl font-bold">Cards ({cards.length})</h2>
+      <h2 className="mt-12 text-xl font-bold">Cards ({cards.length})</h2>
+      {cards.length > 0 && (
+        <p className={`mt-1 mb-3 ${muted}`}>
+          The bars show each card&apos;s box, from 1 (comes back often) to 5 (well known).
+        </p>
+      )}
       {cards.length === 0 ? (
-        <p className={emptyState}>No cards yet. Add your first one above.</p>
+        <p className={`mt-3 ${emptyState}`}>No cards yet. Add your first one above.</p>
       ) : (
         <ul className={sheet}>
           {cards.map((card) => (
